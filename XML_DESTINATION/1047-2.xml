@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<xml>
+  <Job>
+    <JobInformation JobID="1047-2" ProductID="" Description="" StepCount="4" DieRepeat="" DiePlate="None" WindingType="OUTSIDE" />
+    <JobFinishing LaminationType="" DieCutDirection="" LaserDieType="Kiss" />
+    <JobPrinting Flexo1Type="CoatingValue" InkJet="" />
+    <RunInformation RunLength="8000" RunLengthType="0" />
+    <Core InnerCoreDiameter="40" OuterCoreDiameter="48" />
+    <Label LabelRepeat="124.9999" />
+    <Slit BackScoreWidth="260.0005" Width="65.0001">
+      <Slits Quantity="3" />
+    </Slit>
+    <LaserInformation StepQuantity="1" StepGap="0" RepeatQuantity="1" RepeatGap="0" MaterialReference="SLACKER!" LaserFile="1047-2" NumberOfPasses="1" LaserPowerOffset="0" LaserDieFileLocation="" />
+  </Job>
+</xml>

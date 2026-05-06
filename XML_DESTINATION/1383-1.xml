@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<xml>
+  <Job>
+    <JobInformation JobID="1383-1" ProductID="" Description="" StepCount="2" DieRepeat="" DiePlate="None" WindingType="OUTSIDE" />
+    <JobFinishing LaminationType="" DieCutDirection="" LaserDieType="Kiss" />
+    <JobPrinting Flexo1Type="CoatingValue" InkJet="" />
+    <RunInformation RunLength="8000" RunLengthType="2" />
+    <Core InnerCoreDiameter="40" OuterCoreDiameter="48" />
+    <Label LabelRepeat="124.9998" />
+    <Slit BackScoreWidth="210.0003" Width="105.0002">
+      <Slits Quantity="1" />
+    </Slit>
+    <LaserInformation StepQuantity="1" StepGap="0" RepeatQuantity="1" RepeatGap="0" MaterialReference="PP Sudraba" LaserFile="1383-1" NumberOfPasses="1" LaserPowerOffset="0" LaserDieFileLocation="" />
+  </Job>
+</xml>

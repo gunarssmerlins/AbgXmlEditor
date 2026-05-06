@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<xml>
+  <Job>
+    <JobInformation JobID="1322-3" ProductID="" Description="" StepCount="4" DieRepeat="" DiePlate="None" WindingType="OUTSIDE" />
+    <JobFinishing LaminationType="" DieCutDirection="" LaserDieType="Kiss" />
+    <JobPrinting Flexo1Type="CoatingValue" InkJet="" />
+    <RunInformation RunLength="8000" RunLengthType="2" />
+    <Core InnerCoreDiameter="40" OuterCoreDiameter="48" />
+    <Label LabelRepeat="55.0003" />
+    <Slit BackScoreWidth="300.0011" Width="75.0003">
+      <Slits Quantity="3" />
+    </Slit>
+    <LaserInformation StepQuantity="1" StepGap="0" RepeatQuantity="1" RepeatGap="0" MaterialReference="PP" LaserFile="1322-3" NumberOfPasses="1" LaserPowerOffset="0" LaserDieFileLocation="" />
+  </Job>
+</xml>
