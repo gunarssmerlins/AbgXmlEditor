@@ -5,6 +5,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.embed.swing.SwingFXUtils;
+
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -45,7 +46,7 @@ public class MainWinController implements Initializable {
     @FXML private Button sentToFX;
     @FXML private Button saveFX;
 
-    @FXML private TextField jobIDFX;
+    @FXML private Label jobIDFX;
     @FXML private TextField stepCountFX;
     @FXML private TextField windingTypeFX;
     @FXML private TextField runLengthFX;
@@ -57,9 +58,10 @@ public class MainWinController implements Initializable {
     @FXML private TextField laserFileFX;
     @FXML private Label statusFX;
     @FXML private ImageView pdfPreviewFX;
-
     @FXML private TextField filterPdfFX;
     @FXML private ListView<String> pdfListFX;
+    @FXML private ChoiceBox<String> matChoiceFX;
+
     private final ObservableList<String> pdfItems = FXCollections.observableArrayList();
 
     @FXML private Button CopyPdfsFX;
@@ -74,7 +76,6 @@ public class MainWinController implements Initializable {
     public MainWinController() throws Exception {
     }
 
-
     private Path DESTINATION_FOLDER;
     private Path AbgXmlFolder;
     private String PDF_FOLDER;
@@ -88,9 +89,43 @@ public class MainWinController implements Initializable {
         PDF_FOLDER = config.get("PDF_FOLDER");
         PDF_DESTINATION_FOLDER = config.get("PDF_DESTINATION_FOLDER");
 
+        materialFX.setVisible(false);
+
+        matChoiceFX.getItems().addAll(
+                "",
+                "PP",
+                "PP removable",
+                "PP Washable",
+                "PP Caursp",
+                "PP Sudraba",
+                "Papirs Coated",
+                "Papirs Uncoated",
+                "Papirs Washable Castgloss WSA 90-FSC",
+                "Papirs ar Removable līmi",
+                "Thermal Top",
+                "Fleur de coton ivoire",
+                "Avery Dennison S8001-BG42WH",
+                "Rafla cover Matt"
+        );
 
         // XML list
-        xmlList.setItems(items);
+        filteredItems = new FilteredList<>(items, s -> true);
+        xmlList.setItems(filteredItems);
+
+        filterFieldFX.textProperty().addListener((obs, oldValue, newValue) -> {
+
+            String filter = newValue == null ? "" : newValue.toLowerCase();
+
+            filteredItems.setPredicate(fileName -> {
+
+                if (filter.isEmpty()) {
+                    return true;
+                }
+
+                return fileName.toLowerCase().contains(filter);
+            });
+        });
+
         loadFiles();
         watchFolder();
 
@@ -105,7 +140,6 @@ public class MainWinController implements Initializable {
             });
         });
         pdfListFX.setItems(filteredPdfItems);
-//        System.out.println("filteredPdfItems: " + filteredPdfItems);
 
         loadPdfFiles();
         watchPdfFolder();
@@ -188,44 +222,12 @@ public class MainWinController implements Initializable {
                     .map(p -> p.getFileName().toString())
                     .collect(Collectors.toList());
 
-            Platform.runLater(() -> items.setAll(newItems)); // ✅ SAFE UPDATE
+            Platform.runLater(() -> items.setAll(newItems));
 
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
-//    private void loadFiles() {
-//        items.clear();
-//        filteredItems = new FilteredList<>(items, s -> true);
-//        xmlList.setItems(filteredItems);
-//
-//        // filter logic
-//        filterFieldFX.textProperty().addListener((obs, oldValue, newValue) -> {
-//            String filter = newValue.toLowerCase();
-//
-//            filteredItems.setPredicate(fileName -> {
-//                if (filter == null || filter.isEmpty()) {
-//                    return true;
-//                }
-//                return fileName.toLowerCase().contains(filter);
-//            });
-//        });
-//
-//        Path folder = AbgXmlFolder;
-//
-//        if (!Files.exists(folder)) {
-//            return;
-//        }
-//
-//        try (Stream<Path> paths = Files.list(folder)) {
-//            paths
-//                    .filter(p -> p.toString().endsWith(".xml"))
-//                    .map(p -> p.getFileName().toString())
-//                    .forEach(items::add);
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//    }
 
     private void watchFolder() {
         Path folder = AbgXmlFolder;
@@ -249,7 +251,6 @@ public class MainWinController implements Initializable {
                             // refresh UI on FX thread
                             Platform.runLater(this::loadFiles);
                         }
-
                         key.reset();
 
                     } catch (InterruptedException e) {
@@ -296,8 +297,7 @@ public class MainWinController implements Initializable {
             }
         });
 
-        pdfListFX.getSelectionModel().selectedItemProperty().addListener(
-                (obs, oldVal, newVal) -> {
+        pdfListFX.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
                     if (newVal != null) {
                         showPdfPreview(newVal);
                     }
@@ -367,7 +367,16 @@ public class MainWinController implements Initializable {
             labelRepeatFX.setText(labelRepeat);
             backScoreWidthFX.setText(backScoreWidth);
             slitsQuantityFX.setText(quantity);
+
+            // šo ņemsim nost
             materialFX.setText(materialReference);
+
+//            System.out.println("material reference: " + materialReference);
+            if (materialReference == "SLACKER!"){matChoiceFX.setValue("");
+                System.out.println("izpildās slakers");
+
+            } else matChoiceFX.setValue(materialReference);
+
             laserFileFX.setText(laserFile);
 
             selectPdf(laserFile);
@@ -463,7 +472,8 @@ public class MainWinController implements Initializable {
         NodeList laserInfoList = document.getElementsByTagName("LaserInformation");
         if (laserInfoList.getLength() > 0) {
             Element laserInfo = (Element) laserInfoList.item(0);
-            laserInfo.setAttribute("MaterialReference", materialFX.getText());
+//            laserInfo.setAttribute("MaterialReference", materialFX.getText());
+            laserInfo.setAttribute("MaterialReference", matChoiceFX.getValue());
             laserInfo.setAttribute("LaserFile", laserFileFX.getText());
         }
 
@@ -660,6 +670,7 @@ public class MainWinController implements Initializable {
         backScoreWidthFX.setText("");
         slitsQuantityFX.setText("");
         materialFX.setText("");
+        matChoiceFX.setValue("");
         laserFileFX.setText("");
     }
 
@@ -667,15 +678,17 @@ public class MainWinController implements Initializable {
         try {
             File file = new File(PDF_FOLDER + File.separator + fileName);
 
-            PDDocument document = PDDocument.load(file);
-            PDFRenderer renderer = new  PDFRenderer(document);
+            try (PDDocument document = PDDocument.load(file)) {
 
-            BufferedImage image = renderer.renderImageWithDPI(0, 150); // first page
+                PDFRenderer renderer = new PDFRenderer(document);
 
-            Image fxImage = SwingFXUtils.toFXImage(image, null);
-            pdfPreviewFX.setImage(fxImage);
+                BufferedImage image = renderer.renderImageWithDPI(0, 150);
 
-            document.close();
+                Image fxImage = SwingFXUtils.toFXImage(image, null);
+
+                pdfPreviewFX.setImage(fxImage);
+            }
+
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -27,10 +27,11 @@ public class MainApp extends Application {
 
         log.debug("Showing JFX scene");
         Scene scene = new Scene(rootNode, 575, 753);
-        scene.getStylesheets().add("/styles/styles.css");
+        scene.getStylesheets().add("/styles/styles.css ");
 
         stage.setTitle("ABG XML editor");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
 
     }
