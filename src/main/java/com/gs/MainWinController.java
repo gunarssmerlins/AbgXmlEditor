@@ -67,6 +67,7 @@ public class MainWinController implements Initializable {
     @FXML private Button CopyPdfsFX;
 
     @FXML private TextField filterFieldFX;
+    @FXML private Button clearXmlFilter;
     @FXML private ListView<String> xmlList;
 
     private FilteredList<String> filteredPdfItems;
@@ -282,6 +283,10 @@ public class MainWinController implements Initializable {
 
         CopyPdfsFX.setOnAction(event -> {
             sendPdfToABG();
+        });
+
+        clearXmlFilter.setOnAction(event -> {
+            filterFieldFX.setText("");
         });
 
         sentToFX.setOnAction(event -> {

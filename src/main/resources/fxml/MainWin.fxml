@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="mainPaneFX" prefHeight="753.0" prefWidth="575.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gs.MainWinController">
+<AnchorPane fx:id="mainPaneFX" prefHeight="708.0" prefWidth="575.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gs.MainWinController">
    <children>
       <ListView layoutX="20.0" layoutY="74.0" prefHeight="268.0" prefWidth="215.0" fx:id="xmlList" />
 
@@ -75,26 +75,27 @@
        </GridPane>
       <Button fx:id="saveFX" layoutX="400.0" layoutY="352.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="151.0" text="Saglabāt XML izmaiņas" />
       <Label fx:id="statusFX" layoutX="20.0" layoutY="343.0" prefHeight="52.0" prefWidth="373.0" text="Kas notiek" wrapText="true" />
-      <TextField fx:id="filterFieldFX" layoutX="20.0" layoutY="37.0" prefHeight="26.0" prefWidth="215.0" />
+      <TextField fx:id="filterFieldFX" layoutX="20.0" layoutY="37.0" prefHeight="26.0" prefWidth="191.0" />
       <Separator layoutX="18.0" layoutY="389.0" prefHeight="8.0" prefWidth="540.0" />
       <Label layoutX="22.0" layoutY="10.0" text="XML faili">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
-      <Button fx:id="sentToFX" layoutX="403.0" layoutY="713.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="145.0" text="2. Sūtīt XML uz ABG" />
-      <ListView fx:id="pdfListFX" layoutX="20.0" layoutY="461.0" prefHeight="245.0" prefWidth="215.0" />
+      <Button fx:id="sentToFX" layoutX="397.0" layoutY="672.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="151.0" text="2. Sūtīt XML uz ABG" />
+      <ListView fx:id="pdfListFX" layoutX="20.0" layoutY="461.0" prefHeight="203.0" prefWidth="215.0" />
       <Label layoutX="20.0" layoutY="402.0" text="Nažu faili">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
       </Label>
       <TextField fx:id="filterPdfFX" layoutX="20.0" layoutY="425.0" prefHeight="25.0" prefWidth="215.0" />
-      <Button fx:id="CopyPdfsFX" layoutX="20.0" layoutY="713.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="145.0" text="1. Kopēt nažu failus uz ABG" />
-      <ImageView fx:id="pdfPreviewFX" fitHeight="279.0" fitWidth="316.0" layoutX="245.0" layoutY="425.0" pickOnBounds="true" preserveRatio="true">
+      <Button fx:id="CopyPdfsFX" layoutX="20.0" layoutY="672.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="145.0" text="1. Kopēt nažu failus uz ABG" />
+      <ImageView fx:id="pdfPreviewFX" fitHeight="261.0" fitWidth="316.0" layoutX="245.0" layoutY="401.0" pickOnBounds="true" preserveRatio="true">
          <effect>
             <DropShadow blurType="GAUSSIAN" spread="0.08" />
          </effect>
       </ImageView>
+      <Button fx:id="clearXmlFilter" layoutX="211.0" layoutY="37.0" mnemonicParsing="false" text="X" />
    </children>
 </AnchorPane>
